@@ -36,6 +36,9 @@ import BuduSuanming from '../events/BuduSuanming';
 import NarekoPuzzle from '../events/NarekoPuzzle';
 import PrismriverChaos from '../events/PrismriverChaos';
 import NueUfo from '../events/NueUfo';
+import { useContext } from 'react';
+import { LogContext } from 'contexts/logContext';
+import EventTemplate from '../events/eventTemplate';
 
 function EventStation({ station }: { station: TStation }) {
   const events: TObj<TEventComponent> = {
@@ -75,6 +78,17 @@ function EventStation({ station }: { station: TStation }) {
     PrismriverChaos: PrismriverChaos,
     NueUfo: NueUfo
   };
+
+  const { runData: { Settings: { Mods } } } = useContext(LogContext);
+
+  let hasEventide = false;
+  if (Mods) {
+    const guid = 'Vengyre.LBoL.events.Eventide';
+    hasEventide = Mods.some(({ GUID }) => GUID === guid);
+  }
+
+  if (hasEventide) return <EventTemplate station={station} />;
+
   const Id = station.Id as string;
   if (!(Id in events)) return null;
 
