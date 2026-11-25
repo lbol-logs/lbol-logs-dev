@@ -3,12 +3,11 @@ import DialogueWidget from '../parts/dialogueWidget';
 import { TObjAny } from 'utils/types/common';
 import { getChosen, getNext } from 'utils/functions/helpers';
 import { configsData } from 'configs/globals';
-import RewardsWidget from '../parts/rewardsWidget';
-import EventHead from '../parts/eventHead';
 import { getNazrinImage } from 'utils/functions/getImage';
 import LazyLoadImage2 from 'components/common/utils/lazyLoadImage2';
 import { Trans, useTranslation } from 'react-i18next';
 import { MoneyImage } from '../parts/stationWidgets';
+import EventTemplate from './eventTemplate';
 
 function NazrinDetect({ station }: { station: TStation }) {
   const { eventsConfigs, dialoguesConfigs } = configsData;
@@ -93,20 +92,10 @@ function NazrinDetect({ station }: { station: TStation }) {
   }
 
   return (
-    <div className="p-station__body">
-      <div className="p-station__main">
-        <div className="p-event">
-          <EventHead id={id} />
-          <div className="p-event__body">
-            <div className="p-dialogues">
-              {first}
-              {second}
-            </div>
-          </div>
-        </div>
-      </div>
-      <RewardsWidget station={station} />
-    </div>
+    <EventTemplate station={station} id={id}>
+      {first}
+      {second}
+    </EventTemplate>
   );
 }
 

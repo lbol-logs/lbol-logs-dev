@@ -4,7 +4,7 @@ import { TObjAny } from 'utils/types/common';
 import { getChosen, getNext } from 'utils/functions/helpers';
 import { configsData } from 'configs/globals';
 import { useTranslation } from 'react-i18next';
-import RewardsWidget from '../parts/rewardsWidget';
+import EventTemplate from './eventTemplate';
 
 function RinnosukeTrade({ station }: { station: TStation }) {
   const { dialoguesConfigs } = configsData;
@@ -85,19 +85,10 @@ function RinnosukeTrade({ station }: { station: TStation }) {
   }
 
   return (
-    <div className="p-station__body">
-      <div className="p-station__main">
-        <div className="p-event">
-          <div className="p-event__body">
-            <div className="p-dialogues">
-              {sell}
-              {exchange}
-            </div>
-          </div>
-        </div>
-      </div>
-      <RewardsWidget station={station} />
-    </div>
+    <EventTemplate station={station} id={null}>
+      {sell}
+      {exchange}
+    </EventTemplate>
   );
 }
 

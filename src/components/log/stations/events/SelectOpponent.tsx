@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import CharacterImage from 'components/common/parts/characterImage';
 import { useContext } from 'react';
 import { LogContext } from 'contexts/logContext';
+import EventTemplate from './eventTemplate';
 
 function SelectOpponent({ station }: { station: TStation }) {
   const { runData: { Acts } } = useContext(LogContext);
@@ -59,17 +60,9 @@ function SelectOpponent({ station }: { station: TStation }) {
   };
 
   return (
-    <div className="p-station__body">
-      <div className="p-station__main">
-        <div className="p-event">
-          <div className="p-event__body">
-            <div className="p-dialogues">
-              <DialogueWidget id={id} dialogueConfigs={dialogueConfigs} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <EventTemplate station={station} id={null} showRewards={false}>
+      <DialogueWidget id={id} dialogueConfigs={dialogueConfigs} />
+    </EventTemplate>
   );
 }
 

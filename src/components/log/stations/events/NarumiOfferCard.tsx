@@ -3,8 +3,7 @@ import DialogueWidget from '../parts/dialogueWidget';
 import { TObjAny } from 'utils/types/common';
 import { getChosen, getNext } from 'utils/functions/helpers';
 import { configsData } from 'configs/globals';
-import RewardsWidget from '../parts/rewardsWidget';
-import EventHead from '../parts/eventHead';
+import EventTemplate from './eventTemplate';
 
 function NarumiOfferCard({ station }: { station: TStation }) {
   const { eventsConfigs, dialoguesConfigs } = configsData;
@@ -71,20 +70,10 @@ function NarumiOfferCard({ station }: { station: TStation }) {
   }
 
   return (
-    <div className="p-station__body">
-      <div className="p-station__main">
-        <div className="p-event">
-          <EventHead id={id} />
-          <div className="p-event__body">
-            <div className="p-dialogues">
-              {first}
-              {second}
-            </div>
-          </div>
-        </div>
-      </div>
-      <RewardsWidget station={station} />
-    </div>
+    <EventTemplate station={station} id={id}>
+      {first}
+      {second}
+    </EventTemplate>
   );
 }
 

@@ -4,11 +4,10 @@ import { configsData, iconSize } from 'configs/globals';
 import DialogueWidget from '../parts/dialogueWidget';
 import { TObj, TObjAny } from 'utils/types/common';
 import { applyRate, convertCards, getChosen, getNext } from 'utils/functions/helpers';
-import EventHead from '../parts/eventHead';
 import LazyLoadImage2 from 'components/common/utils/lazyLoadImage2';
-import RewardsWidget from '../parts/rewardsWidget';
 import { useContext } from 'react';
 import { LogContext } from 'contexts/logContext';
+import EventTemplate from './eventTemplate';
 
 function Debut({ station }: { station: TStation }) {
   const { requestsConfigs, eventsConfigs, dialoguesConfigs } = configsData;
@@ -178,26 +177,12 @@ function Debut({ station }: { station: TStation }) {
     }
   }
 
-  const choices = (
-    <div className="p-dialogues">
+  return (
+    <EventTemplate station={station} id={id} callback={getUnitImage} name="Eirin">
       {advantages}
       {pills}
       {secretTreasures}
-    </div>
-  );
-
-  return (
-    <div className="p-station__body">
-      <div className="p-station__main">
-        <div className="p-event">
-          <EventHead id={id} callback={getUnitImage} name="Eirin" />
-          <div className="p-event__body">
-            {choices}
-          </div>
-        </div>
-      </div>
-      <RewardsWidget station={station} />
-    </div>
+    </EventTemplate>
   );
 }
 

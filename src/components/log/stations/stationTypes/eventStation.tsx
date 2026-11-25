@@ -87,12 +87,13 @@ function EventStation({ station }: { station: TStation }) {
     hasEventide = Mods.some(({ GUID }) => GUID === guid);
   }
 
-  if (hasEventide) return <EventTemplate station={station} />;
+  const id = station.Id as string;
 
-  const Id = station.Id as string;
-  if (!(Id in events)) return null;
+  if (hasEventide) return <EventTemplate station={station} id={id} />;
 
-  const EventComponent = events[Id];
+  if (!(id in events)) return null;
+
+  const EventComponent = events[id];
 
   return <EventComponent station={station} />;
 }

@@ -4,7 +4,7 @@ import { TObj, TObjAny } from 'utils/types/common';
 import { copyObject, getChosen, getEntityNs, getNext } from 'utils/functions/helpers';
 import { configsData } from 'configs/globals';
 import { useTranslation } from 'react-i18next';
-import RewardsWidget from '../parts/rewardsWidget';
+import EventTemplate from './eventTemplate';
 
 function Supply({ station }: { station: TStation }) {
   const { dialoguesConfigs } = configsData;
@@ -52,18 +52,9 @@ function Supply({ station }: { station: TStation }) {
   };
 
   return (
-    <div className="p-station__body">
-      <div className="p-station__main">
-        <div className="p-event">
-          <div className="p-event__body">
-            <div className="p-dialogues">
-              <DialogueWidget id={id} dialogueConfigs={dialogueConfigs} />
-            </div>
-          </div>
-        </div>
-      </div>
-      <RewardsWidget station={station} />
-    </div>
+    <EventTemplate station={station} id={null}>
+      <DialogueWidget id={id} dialogueConfigs={dialogueConfigs} />
+    </EventTemplate>
   );
 }
 

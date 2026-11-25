@@ -2,10 +2,9 @@ import { TDialogueConfigs, TExhibitObj, TExhibits, TStation } from 'utils/types/
 import DialogueWidget from '../parts/dialogueWidget';
 import { getChosen, getNext } from 'utils/functions/helpers';
 import { configsData } from 'configs/globals';
-import RewardsWidget from '../parts/rewardsWidget';
-import EventHead from '../parts/eventHead';
 import { TComponents } from 'utils/types/common';
 import ExhibitCards from 'components/log/entityCards/exhibitCards';
+import EventTemplate from './eventTemplate';
 
 function HecatiaTshirt({ station }: { station: TStation }) {
   const { eventsConfigs, dialoguesConfigs } = configsData;
@@ -44,19 +43,9 @@ function HecatiaTshirt({ station }: { station: TStation }) {
   };
 
   return (
-    <div className="p-station__body">
-      <div className="p-station__main">
-        <div className="p-event">
-          <EventHead id={id} />
-          <div className="p-event__body">
-            <div className="p-dialogues">
-              <DialogueWidget id={id} dialogueConfigs={dialogueConfigs} />
-            </div>
-          </div>
-        </div>
-      </div>
-      <RewardsWidget station={station} />
-    </div>
+    <EventTemplate station={station} id={id}>
+      <DialogueWidget id={id} dialogueConfigs={dialogueConfigs} />
+    </EventTemplate>
   );
 }
 
