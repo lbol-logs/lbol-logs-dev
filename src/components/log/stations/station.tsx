@@ -26,7 +26,12 @@ function Station({ station, innerRef }: { station: TStation, innerRef?: RefObjec
 
   if (isBoss) {
     const { Boss } = Acts.find(({ Act: _act }) => _act === Act) as TActObj;
-    type = Boss as string;
+    if (Level > 16) {
+      type = station?.Id as string;
+    }
+    else {
+      type = Boss as string;
+    }
     callback = getBossImage;
     [, isMod] = getEntityNs({ enemyGroup: { Id: Boss } });
   }

@@ -11,7 +11,7 @@ import { iconSize } from 'configs/globals';
 function Icons({ ActObj }: { ActObj: TActObj }) {
   const { runData, level } = useContext(LogContext);
   const { Act, Nodes, Boss } = ActObj;
-  const stations = runData.Stations.map(({ Node }) => Node);
+  const stations = runData.Stations.map(({ Node, Id }) => Object.assign({}, Node, { Id }));
   const currentActStations = stations.filter(({ Act: _act }) => Act === _act);
   const { force } = checkForce(Nodes);
   const { size } = MapNodes.mapOptions;
@@ -44,7 +44,18 @@ function Icons({ ActObj }: { ActObj: TActObj }) {
         }
       }
       else {
-        type = Boss as string;
+        if (X > 16) {
+          if (level <= 16) {
+            type = 'Unknown';
+          }
+          else {
+            const station = stations.find(({ Act: _act, Level }) => _act === Act && Level === level);
+            type = station?.Id as string;
+          }
+        }
+        else {
+          type = Boss as string;
+        }
       }
       callback = getBossImage;
       _size = size + size;
