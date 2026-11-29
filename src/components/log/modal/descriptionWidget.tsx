@@ -75,16 +75,14 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       c.insertManaObj({ TotalMana });
 
       // Aya
-      // eslint-disable-next-line no-lone-blocks
-      {
+      if (isMod) {
         if (['AyaArsenalBirdDrone', 'AyaFriendMomiji'].includes(Id)) {
           Object.assign(values, { Damage2: damage * 2 });
         }
       }
 
       // Rumia
-      // eslint-disable-next-line no-lone-blocks
-      {
+      if (isMod) {
         if (Id === 'cardtenshaded') {
           const { Value3 } = cardConfigs;
           Object.assign(values, { Value3 });
@@ -92,7 +90,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       }
 
       // Patchouli
-      {
+      if (isMod) {
         const { Value3, BoostThreshold1, BoostThreshold2, BoostThreshold3, BonusMana } = cardConfigs;
         const modsArgs = { Value3, BoostThreshold1, BoostThreshold2, BoostThreshold3 };
         Object.assign(values, modsArgs);
@@ -105,14 +103,14 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       }
 
       // Sanae
-      {
+      if (isMod) {
         const { Value3 } = cardConfigs;
         const modsArgs = { Value3 };
         Object.assign(values, modsArgs);
       }
 
       // Utsuho
-      {
+      if (isMod) {
         const { SalvoCount, RemoveCount, doubleValue, manatype } = cardConfigs;
         const modsArgs = { SalvoCount, RemoveCount, doubleValue };
         Object.assign(values, modsArgs);
@@ -120,7 +118,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       }
 
       // Youmu
-      {
+      if (isMod) {
         const { ManaEthereal, ManaEmpty, ManaGreen, UnsheathedThreshold1, UnsheathedThreshold2, UnsheathedThreshold3 } = cardConfigs;
         const modsArgs = { UnsheathedThreshold1, UnsheathedThreshold2, UnsheathedThreshold3 };
         Object.assign(values, modsArgs);
@@ -150,7 +148,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       if (BaseMana !== undefined) c.insert('BaseMana', <BaseManasWidget baseMana={BaseMana} />);
 
       // Patchouli
-      {
+      if (isMod) {
         const { BoostThreshold1 } = config;
         const modsArgs = { BoostThreshold1 };
         Object.assign(values, modsArgs);
@@ -162,7 +160,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       }
 
       // Reimu
-      {
+      if (isMod) {
         const { Mana2 } = config;
         c.insertManaObj({ Mana2 });
       }
@@ -232,7 +230,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       }
 
       // Rumia
-      {
+      if (isMod) {
         const { lim, mana } = config;
         const modsArgs = { lim };
         Object.assign(values, modsArgs);
@@ -259,7 +257,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       }
 
       // Patchouli
-      {
+      if (isMod) {
         const { BoostThreshold1, BoostThreshold2, BoostThreshold3, BasePassive, BaseActive, Mana } = config;
         const modsArgs = { BoostThreshold1, BoostThreshold2, BoostThreshold3 };
         Object.assign(values, modsArgs);
@@ -286,7 +284,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       }
 
       // Utsuho
-      {
+      if (isMod) {
         const { manatype, HeatDamageRatio } = config;
         c.insertMana('manatype', manatype);
         if (HeatDamageRatio !== undefined) {
