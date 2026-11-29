@@ -26,8 +26,7 @@ function TransDescription({
     components,
     ...values
   });
-  console.log(text);
-console.log("values", values);
+
   const numTokens = Array.from(
     new Set(
       Object.values(values)
@@ -42,8 +41,7 @@ console.log("values", values);
 
   const escaped = numTokens.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const parts = text.split(new RegExp(`(${escaped.join("|")})`, "g"));
-console.log("escaped", escaped)
-console.log("parts", parts)
+
   return (
     <>
       {parts.map((part, i) =>
