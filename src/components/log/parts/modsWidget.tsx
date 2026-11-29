@@ -34,7 +34,7 @@ function ModsWidget({ mods, version, collapse = false, showAvatar = false }: { m
         );
 
         return (
-          <div className={`p-mod ${isCollapsed ? 'p-mod--collapsed': ''}`} key={GUID}>
+          <div className={`p-mod ${isCollapsed ? 'p-mod--collapsed': ''}`} key={`${GUID}-${Character}`}>
             <div className="p-mod__left">
               {avatar}
               <div className="p-mod__info">
