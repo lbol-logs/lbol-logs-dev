@@ -57,8 +57,6 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       if (IsUpgraded) addKey(Id, `Upgraded${prefix}`);
       addKey(Id, prefix);
 
-      // TODO: QingxingMeng.Limit
-
       const { Damage, Block, Shield, Value1, Value2, Mana, Scry, MoneyCost, ToolPlayableTimes, Power, Graze, StartMana, ActiveMana, TotalMana, Heal, MaxHand, Light, Percentage, PassiveColor, AttackTimes, UpgradeDamage, FreezeTimes } = cardConfigs;
 
       let damage = Damage;
