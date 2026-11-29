@@ -9,7 +9,6 @@ import CardManasWidget from './cardManasWidget';
 import { TObjElement, TObjAny, TObj } from 'utils/types/common';
 import BaseManasWidget from 'components/common/parts/baseManasWidget';
 import { configsData } from 'configs/globals';
-import i18next from 'i18next';
 import { getEntityNs, getPatchouliModConfigs } from 'utils/functions/helpers';
 import { TJadeBoxObj, TRequestObj } from 'utils/types/others';
 import TransDescription from './transDescription';
@@ -18,7 +17,6 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
   const { act, level, holdings, runData } = useContext(LogContext);
   const { t, i18n } = useTranslation();
 
-  const isEn = i18next.language === 'en';
   const [ns, isMod] = getEntityNs(entityObj);
   const [entityType, entity] = Object.entries(entityObj)[0];
 
@@ -63,7 +61,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       if (UpgradeCounter) {
         if (IsUpgraded) damage += (UpgradeCounter + 5) * UpgradeCounter;
       }
-      const args = { Damage: damage, Block, Shield, Value1, Value2, Scry, DeckCounter: ToolPlayableTimes, MoneyCost, P: Power, Graze, Heal, MaxHand, Light, Percentage, PassiveColor, AttackTimes, UpgradeDamage, FreezeTimes };
+      const args = { Damage: damage, Block, Shield, Value1, Value2, Scry, DeckCounter: ToolPlayableTimes, MoneyCost, Power, Graze, Heal, MaxHand, Light, Percentage, PassiveColor, AttackTimes, UpgradeDamage, FreezeTimes };
       Object.assign(values, args);
       c.insertManaObj({ Mana });
 
