@@ -1,6 +1,6 @@
 import { MoneyImage, PowerImage } from '../stations/parts/stationWidgets';
 import Highlight, { highlightColors } from 'components/log/parts/highlight';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { TCard, TExhibitObj, THolding, TStatusEffect } from 'utils/types/runData';
 import { useContext } from 'react';
 import { LogContext } from 'contexts/logContext';
@@ -12,6 +12,7 @@ import { configsData } from 'configs/globals';
 import i18next from 'i18next';
 import { getEntityNs, getPatchouliModConfigs } from 'utils/functions/helpers';
 import { TJadeBoxObj, TRequestObj } from 'utils/types/others';
+import TransDescription from './transDescription';
 
 function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, prefix?: string }) {
   const { act, level, holdings, runData } = useContext(LogContext);
@@ -339,7 +340,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
 
   return (
     <div className="p-modal__description">
-      <Trans i18nKey={key} ns={ns} context={Version} components={components} values={values} />
+      <TransDescription i18nKey={key} ns={ns} context={Version} components={components} values={values} />
     </div>
   );
 }
