@@ -195,7 +195,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
           const hasExhibit = currentHolding.Exhibits.find(({ Id }) => Id === Exhibit);
           if (hasExhibit) v += isPlayer ? Player : Enemy;
         }
-        c.insert('Value', <Desc value={v} />);
+        Object.assign(values, { Value: v });
       }
 
       const mana = Mana === undefined ? (Level === undefined ? (Limit || 0) : Level) : Mana;
@@ -208,7 +208,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       }
 
       if (['ExtraBlizzard', 'ReimuSilenceSe'].includes(Id)) {
-        c.insert('Damage', <Desc value={Level} />);
+        Object.assign(values, { Damage: Level });
       }
       if (SourceCardName !== undefined) {
         const [ns] = getEntityNs({ card: { Id: SourceCardName } });
@@ -217,10 +217,10 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       }
       if (Id === 'MeihongPowerSe') {
         const Heal = Level as number * 2;
-        c.insert('Heal', <Desc value={Heal} />);
+        Object.assign(values, { Heal });
       }
       if (Id === 'SeeFengshuiSe') {
-        c.insert('Scry', <Desc value={Level} />);
+        Object.assign(values, { Scry: Level });
       }
       if (Id === 'BailianBlackSe') {
         const mana = Limit === 1 ? 0 : 1;
@@ -340,7 +340,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
 
 export default DescriptionWidget;
 
-function Desc({ value }: { value: string | number | undefined }) {
+function Desc({ value }: { value: string | undefined }) {
   if (value === undefined) return <></>;
   return (
     <span className="p-modal__variable">{value}</span>
