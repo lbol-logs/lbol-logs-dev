@@ -66,8 +66,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
         if (IsUpgraded) damage += (UpgradeCounter + 5) * UpgradeCounter;
       }
       const args = { Damage: damage, Block, Shield, Value1, Value2, Scry, DeckCounter: ToolPlayableTimes, MoneyCost, P: Power, Graze, Heal, MaxHand, Light, Percentage, PassiveColor, AttackTimes, UpgradeDamage, FreezeTimes };
-      c.appendDescs(args);
-      if (isEn) Object.assign(values, args);
+      Object.assign(values, args);
       c.insertManaObj({ Mana });
 
       c.insert('SelfName', <span className="c-self-name">{t(`${Id}.Name`, { ns })}</span>);
@@ -96,7 +95,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       {
         const { Value3, BoostThreshold1, BoostThreshold2, BoostThreshold3, BonusMana } = cardConfigs;
         const modsArgs = { Value3, BoostThreshold1, BoostThreshold2, BoostThreshold3 };
-        c.appendDescs(modsArgs);
+        Object.assign(values, modsArgs);
         c.insertManaObj({ BonusMana });
 
         if (Id === 'PatchouliElementalManipulation') {
@@ -109,15 +108,14 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       {
         const { Value3 } = cardConfigs;
         const modsArgs = { Value3 };
-        c.appendDescs(modsArgs);
+        Object.assign(values, modsArgs);
       }
 
       // Utsuho
       {
         const { SalvoCount, RemoveCount, doubleValue, manatype } = cardConfigs;
         const modsArgs = { SalvoCount, RemoveCount, doubleValue };
-        c.appendDescs(modsArgs);
-        if (isEn || isMod) Object.assign(values, modsArgs);
+        Object.assign(values, modsArgs);
         c.insertMana('manatype', manatype);
       }
 
@@ -125,7 +123,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       {
         const { ManaEthereal, ManaEmpty, ManaGreen, UnsheathedThreshold1, UnsheathedThreshold2, UnsheathedThreshold3 } = cardConfigs;
         const modsArgs = { UnsheathedThreshold1, UnsheathedThreshold2, UnsheathedThreshold3 };
-        c.appendDescs(modsArgs);
+        Object.assign(values, modsArgs);
         c.insertMana('ManaEthereal', ManaEthereal);
         c.insertMana('ManaEmpty', ManaEmpty);
         c.insertMana('ManaGreen', ManaGreen);
@@ -133,6 +131,8 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
 
       break;
     }
+
+
     case 'exhibit': {
       const { Id, Counter } = entity as TExhibitObj;
       const { exhibitsConfigs } = configsData;
@@ -145,8 +145,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       const counter = Counter === undefined ? InitialCounter : Counter;
 
       const args = { Value1, Value2, Value3, Counter: counter, InitialCounter };
-      c.appendDescs(args);
-      if (isEn) Object.assign(values, args);
+      Object.assign(values, args);
       c.insertManaObj({ Mana });
       if (BaseMana !== undefined) c.insert('BaseMana', <BaseManasWidget baseMana={BaseMana} />);
 
@@ -154,7 +153,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       {
         const { BoostThreshold1 } = config;
         const modsArgs = { BoostThreshold1 };
-        c.appendDescs(modsArgs);
+        Object.assign(values, modsArgs);
 
         if (Id === 'PatchouliExhibitB') {
           const { startingExhibitSign } = getPatchouliModConfigs(runData);
@@ -170,6 +169,8 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
 
       break;
     }
+
+
     case 'statusEffect': {
       const { Id, Level, Duration, Count, Limit, owner } = entity as TStatusEffect;
       const { statusEffectsConfigs } = configsData;
@@ -185,8 +186,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       const OwnerName = isPlayer ? <CharacterShortName /> : <>{t(owner as string, { ns: 'units' })}</>;
       c.insertObj({ OwnerName });
       const args = { Level, Duration, Count, Limit: Limit || 0 };
-      c.appendDescs(args);
-      if (isEn) Object.assign(values, args);
+      Object.assign(values, args);
 
       const { Value, Mana, DamageRate, TriggerLevel, BaseDamage, StackMultiply, SourceCardName, Block, Percentage, MaxHand } = config;
 
@@ -208,7 +208,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       {
         const StackDamage = StackMultiply === undefined ? undefined : (BaseDamage * StackMultiply);
         const args = { DamageRate, TriggerLevel, BaseDamage, StackMultiply, StackDamage, Block, Percentage, MaxHand };
-        c.appendDescs(args);
+        Object.assign(values, args);
       }
 
       if (['ExtraBlizzard', 'ReimuSilenceSe'].includes(Id)) {
@@ -235,26 +235,26 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       {
         const { lim, mana } = config;
         const modsArgs = { lim };
-        c.appendDescs(modsArgs);
+        Object.assign(values, modsArgs);
         c.insert('SelfName', <span className="c-self-name">{t(`${Id}.Name`, { ns })}</span>);
         if (mana !== undefined) {
           c.insertManaObj({ mana });
         }
         if (['seadrenaline', 'sebloodyhell', 'setearmedo'].includes(Id)) {
           const atkincrease = Level as number * 5;
-          c.appendDescs({ atkincrease });
+          Object.assign(values, { atkincrease });
         }
         if (Id === 'sebloodclot') {
           const Value = Math.min((Level as number || 1) * 5, 100);
-          c.appendDescs({ Value });
+          Object.assign(values, { Value });
         }
         if (Id === 'sebloodmark') {
           const Value = (Level as number || 1) * 20;
-          c.appendDescs({ Value });
+          Object.assign(values, { Value });
         }
         if (Id === 'setorn') {
           const increase = Level as number * 10;
-          c.appendDescs({ increase });
+          Object.assign(values, { increase });
         }
       }
 
@@ -262,14 +262,14 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       {
         const { BoostThreshold1, BoostThreshold2, BoostThreshold3, BasePassive, BaseActive, Mana } = config;
         const modsArgs = { BoostThreshold1, BoostThreshold2, BoostThreshold3 };
-        c.appendDescs(modsArgs);
+        Object.assign(values, modsArgs);
         if (BasePassive !== undefined) {
           const PassiveAmount = BasePassive * (Level as number);
-          c.appendDescs({ PassiveAmount });
+          Object.assign(values, { PassiveAmount });
         }
         if (BaseActive !== undefined) {
           const ActiveAmount = BaseActive * (Level as number);
-          c.appendDescs({ ActiveAmount });
+          Object.assign(values, { ActiveAmount });
         }
         if (Id === 'PatchouliOneWeekGirlSe') {
           const NextSign = (Count as number + 1) % 7;
@@ -277,18 +277,12 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
         }
         if (Id === 'PatchouliSatelliteHimawariSe') {
           const BonusDamage = (Level as number) * (Count as number);
-          c.appendDescs({ BonusDamage });
+          Object.assign(values, { BonusDamage });
         }
         if (Id === 'PatchouliVoileSe') {
           const mana = new Array(Level as number).fill(Mana).join('');
           c.insertManaObj({ Mana: mana });
         }
-      }
-
-      // Sanae
-      // eslint-disable-next-line no-lone-blocks
-      {
-        if (!isEn) Object.assign(values, args);
       }
 
       // Utsuho
@@ -297,12 +291,14 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
         c.insertMana('manatype', manatype);
         if (HeatDamageRatio !== undefined) {
           const HeatDamage = Math.floor(Level as number * HeatDamageRatio);
-          c.appendDescs({ HeatDamage });
+          Object.assign(values, { HeatDamage });
         }
       }
 
       break;
     }
+
+
     case 'request': {
       const { Id } = entity as TRequestObj;
       const { requestsConfigs } = configsData;
@@ -313,6 +309,8 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
 
       break;
     }
+
+
     case 'jadeBox': {
       const { Id } = entity as TJadeBoxObj;
       const { jadeBoxesConfigs } = configsData;
@@ -324,8 +322,7 @@ function DescriptionWidget({ entityObj, prefix = '' }: { entityObj: TObjAny, pre
       const { Value1, Value2, Value3, Mana } = config;
 
       const args = { Value1, Value2, Value3 };
-      c.appendDescs(args);
-      if (isEn) Object.assign(values, args);
+      Object.assign(values, args);
       c.insertManaObj({ Mana });
 
       break;
@@ -378,18 +375,5 @@ class Components {
 
   insert(id: string, component: JSX.Element) {
     this._components[id] = component;
-  }
-
-  appendDescs(o: TObjAny) {
-    for (const [id, value] of Object.entries(o)) {
-      if (value === undefined) continue;
-      this.appendDesc(id, value);
-    }
-  }
-
-  appendDesc(id: string, value: any) {
-    if (value === undefined) return;
-    const component = <Desc value={value} />;
-    this.insert(id, component);
   }
 }
