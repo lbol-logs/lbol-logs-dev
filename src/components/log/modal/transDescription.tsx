@@ -1,5 +1,4 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { TObjElement } from 'utils/types/common';
 
 function isNumeric(val: unknown): val is number {
@@ -36,7 +35,7 @@ function TransDescription({
   ).sort((a, b) => b.length - a.length);
 
   if (numTokens.length === 0) {
-    return <>{text}</>;
+    return <Trans components={components}>{text}</Trans>;
   }
 
   const escaped = numTokens.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
@@ -50,7 +49,7 @@ function TransDescription({
             {part}
           </span>
         ) : (
-          <React.Fragment key={i}>{part}</React.Fragment>
+          <Trans key={i} components={components}>{part}</Trans>
         )
       )}
     </>
