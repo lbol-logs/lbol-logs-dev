@@ -8,13 +8,18 @@ function ExhibitModal({ exhibit }: { exhibit: TExhibitObj }) {
   const { t } = useTranslation();
 
   const { Id } = exhibit;
+  let key = `${Id}.Name`;
+  if (Id === 'IdolTshirt') {
+    const { Counter } = exhibit;
+    if (Counter === 3) key += '3';
+  }
   const [ns] = getEntityNs({ exhibit });
 
   return (
     <div className="p-modal__exhibit">
       <div className="p-modal__line">
         <ExhibitWidget exhibit={exhibit} />
-        <span className="p-modal__name">{t(`${Id}.Name`, { ns })}</span>
+        <span className="p-modal__name">{t(key, { ns })}</span>
       </div>
       <div className="p-modal__body">
         <DescriptionWidget entityObj={{ exhibit }} />
