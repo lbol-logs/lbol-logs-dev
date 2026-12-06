@@ -26,7 +26,11 @@ const highlightColors: TObjString = {
   'l': 'decrease',
   'i': 'increase',
   's': 'skyblue',
-  'k': 'keyword'
+  'k': 'keyword',
+  'eSakuya': 'eSakuya',
+  'eFraudRabbit': 'eFraudRabbit',
+  'eLoveGirl': 'eLoveGirl',
+  'eLong': 'eLong',
 };
 
 export {

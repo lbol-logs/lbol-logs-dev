@@ -1919,7 +1919,8 @@ html:lang(en) .p-result__type {
   color: var(--f-youmu);
 }
 
-.c-highlight--orange {
+.c-highlight--orange,
+[class^="c-highlight--"], [class*=" c-highlight--"] {
   color: var(--f-highlight);
 }
 .c-highlight--updatad-green {
@@ -1963,6 +1964,18 @@ html:lang(en) .p-result__type {
 }
 .c-highlight--keyword {
   color: var(--f-highlight);
+}
+.c-highlight--eSakuya {
+  color: var(--f-enemy-Sakuya);
+}
+.c-highlight--eFraudRabbit {
+  color: var(--f-enemy-FraudRabbit);
+}
+.c-highlight--eLoveGirl {
+  color: var(--f-enemy-LoveGirl);
+}
+.c-highlight--eLong {
+  color: var(--f-enemy-Long);
 }
 
 .c-show-random-result {
